@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Fabric API server hooks for Paper",
+  "fabric_api": "0.167.0+26.3",
+  "fabric_api_commit": "495da79f62942fa2630b576ce2075536d37b8223",
+  "paper": "26.3.build.272-stable",
+  "paper_commit": "d749869f85d9477d43706ba7b2f76b4be2a9f5e5",
+  "java_release": 25,
+  "scope": "one lifecycle hook plus the existing command hook, not the full Fabric API",
+  "supported_lifecycle": ["ServerTickEvents.START_SERVER_TICK"],
+  "linkage_only_lifecycle": [
+    "ServerTickEvents.END_SERVER_TICK",
+    "ServerTickEvents.START_LEVEL_TICK",
+    "ServerTickEvents.END_LEVEL_TICK"
+  ],
+  "owned_by": "patched Paper server's defining loader; not a plugin or mod",
+  "fabric_loader": false,
+  "mixin_at_runtime": false,
+  "client_sources": false
+}

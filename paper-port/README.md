@@ -1,5 +1,7 @@
 # Dedicated-server Command Registration Callback spike
 
+For the combined command and tick-start source profile, see [START-TICK.md](START-TICK.md).
+
 This checkout retains the history of Fabric API `0.167.0+26.3`
 (`495da79f62942fa2630b576ce2075536d37b8223`). The Paper target is
 `26.3.build.272-stable` (`d749869f85d9477d43706ba7b2f76b4be2a9f5e5`),

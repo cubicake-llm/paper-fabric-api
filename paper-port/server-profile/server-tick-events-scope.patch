@@ -1,0 +1,117 @@
+--- a/net/fabricmc/fabric/api/event/lifecycle/v1/ServerTickEvents.java
++++ b/net/fabricmc/fabric/api/event/lifecycle/v1/ServerTickEvents.java
+@@ -14,8 +14,13 @@
+  * limitations under the License.
+  */
+ 
++// Modified for the Paper server port: only START_SERVER_TICK is wired.
++
+ package net.fabricmc.fabric.api.event.lifecycle.v1;
+ 
++import java.util.function.Function;
++
++import net.minecraft.resources.Identifier;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.level.ServerLevel;
+ 
+@@ -23,12 +28,14 @@
+ import net.fabricmc.fabric.api.event.EventFactory;
+ 
+ /**
+- * Contains events that are triggered on the server every tick.
++ * Server tick events for the Paper server port. Only {@link #START_SERVER_TICK}
++ * is wired. The remaining fields and callback types are retained for linkage;
++ * trying to register, order, or dispatch one of those events fails immediately.
+  *
+  * <p>A dedicated server may "pause" if no player is present for a
+  * certain length of time (by default, 1 minute). See {@code pause-when-empty-seconds}
+  * property in {@code server.properties}.
+- * When the server is "paused", none of the events here will be invoked.
++ * When the server is "paused", the supported event is not invoked.
+  */
+ public final class ServerTickEvents {
+ 	private ServerTickEvents() {
+@@ -45,41 +52,54 @@
+ 		}
+ 	});
+ 
+-	/**
+-	 * Called at the end of the server tick.
+-	 *
+-	 * <p>When the dedicated server is "paused", this event is not invoked.
+-	 */
+-	public static final Event<EndTick> END_SERVER_TICK = EventFactory.createArrayBacked(EndTick.class, callbacks -> server -> {
+-		for (EndTick event : callbacks) {
+-			event.onEndTick(server);
+-		}
++	/** Not supported by this Paper port: no verified end-of-tick hook. */
++	public static final Event<EndTick> END_SERVER_TICK = unsupported("END_SERVER_TICK", name -> server -> {
++		throw unavailable(name);
+ 	});
+ 
+-	/**
+-	 * Called at the start of a ServerLevel's tick.
+-	 *
+-	 * <p>When the dedicated server is "paused", this event is not invoked.
+-	 */
+-	public static final Event<StartLevelTick> START_LEVEL_TICK = EventFactory.createArrayBacked(StartLevelTick.class, callbacks -> level -> {
+-		for (StartLevelTick callback : callbacks) {
+-			callback.onStartTick(level);
+-		}
++	/** Not supported by this Paper port: no verified start-of-level-tick hook. */
++	public static final Event<StartLevelTick> START_LEVEL_TICK = unsupported("START_LEVEL_TICK", name -> level -> {
++		throw unavailable(name);
+ 	});
+ 
+-	/**
+-	 * Called at the end of a ServerLevel's tick.
+-	 *
+-	 * <p>End of level tick may be used to start async computations for the next tick.
+-	 *
+-	 * <p>When the dedicated server is "paused", this event is not invoked.
+-	 */
+-	public static final Event<EndLevelTick> END_LEVEL_TICK = EventFactory.createArrayBacked(EndLevelTick.class, callbacks -> level -> {
+-		for (EndLevelTick callback : callbacks) {
+-			callback.onEndTick(level);
+-		}
++	/** Not supported by this Paper port: no verified end-of-level-tick hook. */
++	public static final Event<EndLevelTick> END_LEVEL_TICK = unsupported("END_LEVEL_TICK", name -> level -> {
++		throw unavailable(name);
+ 	});
+ 
++	private static UnsupportedOperationException unavailable(String name) {
++		return new UnsupportedOperationException("ServerTickEvents." + name
++				+ " is not supported by this Paper Fabric API port; only START_SERVER_TICK is wired");
++	}
++
++	private static <T> Event<T> unsupported(String name, Function<String, T> invokerFactory) {
++		return new UnsupportedTickEvent<>(name, invokerFactory.apply(name));
++	}
++
++	private static final class UnsupportedTickEvent<T> extends Event<T> {
++		private final String name;
++
++		private UnsupportedTickEvent(String name, T unavailableInvoker) {
++			this.name = name;
++			this.invoker = unavailableInvoker;
++		}
++
++		@Override
++		public void register(T listener) {
++			throw unavailable(name);
++		}
++
++		@Override
++		public void register(Identifier phase, T listener) {
++			throw unavailable(name);
++		}
++
++		@Override
++		public void addPhaseOrdering(Identifier first, Identifier second) {
++			throw unavailable(name);
++		}
++	}
++
+ 	@FunctionalInterface
+ 	public interface StartTick {
+ 		void onStartTick(MinecraftServer server);

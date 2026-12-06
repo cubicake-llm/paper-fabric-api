@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "upstream_commit": "495da79f62942fa2630b576ce2075536d37b8223",
+  "command_port_commit": "cbfa3428c0322c3a2ff74eeda0aac830771b511a",
+  "paper_commit": "d749869f85d9477d43706ba7b2f76b4be2a9f5e5",
+  "paper_build": "26.3.build.272-stable",
+  "java_release": 25,
+  "mixin_source_root": "paper-port/recipes/start-tick",
+  "mixin_source_path": "paper-port/recipes/start-tick/net/fabricmc/fabric/mixin/event/lifecycle/StartTickTargetReceiver.java",
+  "mixin_source_sha256": "2496f343266206e4efe284ac55fbe5ca61364564c42e7539b04b5504d53d89ac",
+  "mixin_class": "net.fabricmc.fabric.mixin.event.lifecycle.StartTickTargetReceiver",
+  "target_class": "net.minecraft.server.MinecraftServer",
+  "target_source_root": "paper-server/src/minecraft/java",
+  "target_descriptor": "tickServer(Ljava/util/function/BooleanSupplier;)V",
+  "anchor_descriptor": "Lnet/minecraft/server/MinecraftServer;tickChildren(Ljava/util/function/BooleanSupplier;)V",
+  "anchor_count": 1,
+  "bridge_source_path": "paper-port/runtime/start-tick/net/fabricmc/fabric/impl/event/lifecycle/PaperStartTickHooks.java",
+  "bridge_destination": "net/fabricmc/fabric/impl/event/lifecycle/PaperStartTickHooks.java",
+  "bridge_source_sha256": "1967888265965194cd456f04bfab23df3072ca348aed50bf632b69d75135814a",
+  "upstream_sources_lock_sha256": "fe70073c454072844039c84d15abcdc53e3822863c5a39f0d33a5a0f9f3f4896",
+  "paper_sibling_scope_patch": "paper-port/server-profile/server-tick-events-scope.patch",
+  "paper_sibling_scope_patch_sha256": "fdda37a56f5ed2fed3af72184d07b76424c7ee8bc01aac2f76f2e0b46744aa92",
+  "paper_sibling_scope_postimage_sha256": "d78cdd363dda04961e773c57fc95a9d22a3bc1520f8e40cbb90d0df593a63883",
+  "paper_runtime_source_root": "paper-server/src/main/java",
+  "supported": [
+    "CommandRegistrationCallback.EVENT",
+    "ServerTickEvents.START_SERVER_TICK"
+  ],
+  "linkage_only": [
+    "ServerTickEvents.END_SERVER_TICK",
+    "ServerTickEvents.START_LEVEL_TICK",
+    "ServerTickEvents.END_LEVEL_TICK"
+  ]
+}

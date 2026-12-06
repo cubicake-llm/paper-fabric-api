@@ -1,0 +1,2 @@
+# Context lines in stored unified diffs intentionally start with a space.
+server-tick-events-scope.patch whitespace=-blank-at-eol,-space-before-tab
