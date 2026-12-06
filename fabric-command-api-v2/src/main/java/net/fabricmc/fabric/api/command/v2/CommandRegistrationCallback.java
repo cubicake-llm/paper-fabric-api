@@ -32,9 +32,8 @@ import net.fabricmc.fabric.api.event.EventFactory;
  *
  * <pre>{@code
  * CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
- *     // For example, this command is only registered on an integrated server like the vanilla publish command
- *     if (selection.includeIntegrated) dispatcher.register(Commands.literal("integrated_command").executes(context -> {...}));
- * })};
+ *     dispatcher.register(Commands.literal("server_example").executes(context -> 1));
+ * });
  * }</pre>
  */
 public interface CommandRegistrationCallback {

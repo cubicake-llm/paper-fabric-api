@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "minecraft": "26.3",
+  "java": 25,
+  "scope": "dedicated-server-command-registration-only",
+  "upstream": {
+    "tag": "0.167.0+26.3",
+    "commit": "495da79f62942fa2630b576ce2075536d37b8223",
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE"
+  },
+  "target": {
+    "repository": "https://github.com/PaperMC/Paper",
+    "build": "26.3.build.272-stable",
+    "commit": "d749869f85d9477d43706ba7b2f76b4be2a9f5e5",
+    "sourceRoot": "paper-server/src/minecraft/java",
+    "runtimeSourceRoot": "paper-server/src/main/java"
+  },
+  "mixin": {
+    "sourceRoot": "fabric-command-api-v2/src/main/java",
+    "class": "net.fabricmc.fabric.mixin.command.CommandsMixin",
+    "targetClass": "net.minecraft.commands.Commands",
+    "targetMethod": "<init>(Lnet/minecraft/commands/Commands$CommandSelection;Lnet/minecraft/commands/CommandBuildContext;Z)V",
+    "anchor": "Lcom/mojang/brigadier/CommandDispatcher;setConsumer(Lcom/mojang/brigadier/ResultConsumer;)V",
+    "expectedAnchorCount": 1
+  },
+  "runtimeSourceSets": [
+    {
+      "sourceRoot": "fabric-api-base/src/main/java",
+      "files": [
+        "net/fabricmc/fabric/api/event/AutoInvokingEvent.java",
+        "net/fabricmc/fabric/api/event/Event.java",
+        "net/fabricmc/fabric/api/event/EventFactory.java",
+        "net/fabricmc/fabric/impl/base/event/ArrayBackedEvent.java",
+        "net/fabricmc/fabric/impl/base/event/EventFactoryImpl.java",
+        "net/fabricmc/fabric/impl/base/event/EventPhaseData.java",
+        "net/fabricmc/fabric/impl/base/toposort/NodeSorting.java",
+        "net/fabricmc/fabric/impl/base/toposort/SortableNode.java"
+      ]
+    },
+    {
+      "sourceRoot": "fabric-command-api-v2/src/main/java",
+      "files": [
+        "net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback.java",
+        "net/fabricmc/fabric/impl/command/PaperCommandRegistrationHooks.java"
+      ]
+    }
+  ]
+}
